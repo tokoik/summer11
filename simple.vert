@@ -1,7 +1,7 @@
 #version 120
-//
+
 // simple.vert
-//
+
 invariant gl_Position;
 attribute vec2 texture;
 uniform mat4 projectionMatrix;
@@ -18,7 +18,6 @@ void main(void)
   vec3 position = vec3(r * cos(th), cos(ph), r * sin(th));
 
   t = texture * 16.0;
-
   diffuseColor = vec3(dot(lightDirection, position)) * lightColor;
   gl_Position = projectionMatrix * vec4(position, 1.0);
 }
